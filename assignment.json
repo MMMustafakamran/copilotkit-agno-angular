@@ -1,7 +1,7 @@
 {
  "framework": "Agno",
  "ui": "angular",
- "repo": "copilotkit-agno-angular",
+ "repo": "agno-angular",
  "docBase": "https://docs.copilotkit.ai/angular/agno/",
  "versions": {
   "@copilotkit/angular": "0.6.0",
