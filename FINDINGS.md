@@ -22,6 +22,13 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Result:** `readDelegations`, `subAgentRendererConfig`, `SubAgentName`, `this.agentId` and `this.feature` are never defined, so the Angular snippet doesn't compile as given and the page's main feature, the live delegation log, has to be written by hand for Angular. The Code tab's `agent_server.py` also says "Agno's stock AGUI router (`agno.os.interfaces.agui`) does NOT emit `StateSnapshotEvent` events back to the client", so a UI never sees `session_state` changes, and mounts its own state-aware route; the page text never mentions it.
 - **Harness:** the Code tab's `subagents.py` (verbatim, `backend/src/agents/subagents.py`) served by a stock `AGUI(agent=..., prefix="/subagents")` mount, and a HARNESS delegation log in `subagents-chat.component.ts`; the verbatim snippet is kept in `frontend/doc-verbatim/multi-agent-subagents/`.
 
+### [Headless UI](https://docs.copilotkit.ai/angular/agno/custom-look-and-feel/headless-ui)
+**#14 The page's headless chat does not compile with `ng serve` on today's packages.**
+- **Doc:** `await this.copilotKit.core.runAgent({ agent });` (agent from `injectAgentStore('default')`), with the quickstart's `npm install @copilotkit/angular @angular/cdk @copilotkit/runtime`.
+- **Error:** `TS2739: Type 'AbstractAgent' is missing the following properties from type 'AbstractAgent': _threadId, _maxEnforcedEntries, maxEnforcedEntries` at the `runAgent` line; "Application bundle generation failed" and `ng serve` never serves the app.
+- Cause: `@copilotkit/angular` 0.6.0 pins `@ag-ui/client` 1.0.2, while `@copilotkit/core` (now 1.90.2) uses `@ag-ui/client` 1.0.5, so the agent type comes from two copies.
+- Harness: the page runs in its own app (`frontend-headless/`, :4321, doc install line only, unpatched) so the compile error can't take the other pages down.
+
 ## Minor notes
 
 - #1 Quickstart: "Connect the selected agent backend" is only a callout ("Continue with the selected backend's Copilot Runtime guide"); no Agno agent, agent server or start command is shown for Angular, and the linked Copilot Runtime guide has only a Next.js route. The harness uses the Agno quickstart's `main.py` (`Agent` + `AgentOS(interfaces=[AGUI(agent=agent)])`) and a Node `createCopilotNodeListener` runtime with an `HttpAgent` to `/agui`.
@@ -31,7 +38,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Prebuilt Components, Headless Threads: `agentId="support"` is used without saying it must be registered in the runtime.
 - Voice: the "Voice backend setup" link opens the generic /voice page, whose backend is a Next.js route only; `@copilotkit/voice` has no install step.
 - Threads Drawer, Headless Threads: the pages never say the thread list needs a CopilotKit Intelligence runtime or where its key goes; `selectedThreadId` is never defined.
-- #14 Headless UI: `await this.copilotKit.core.runAgent({ agent })` is type-checked against two `@ag-ui/client` copies (`@copilotkit/angular` 0.6.0 pins its own, `@copilotkit/core` resolves a newer one); when they differ, `ng serve` stops with `TS2739` at that line. The page runs in its own app (`frontend-headless/`) so the other pages still build.
 - Shared State: the page shows only the Angular side; an Agno agent keeps the client state as `session_state`, and nothing on the page puts it in the model's context.
 - Frontend Tools: no imports; `BackgroundToolArgs` and `resolveGradient` are never defined.
 - Components as Tools: no imports and no host component; the card has no styles.
