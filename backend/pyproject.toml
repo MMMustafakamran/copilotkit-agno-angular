@@ -1,0 +1,19 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Agno agent server over AG-UI for the CopilotKit Angular harness."
+requires-python = ">=3.10,<3.15"
+# Doc (Agno quickstart, "Install Agno with AG-UI"): uv add agno fastapi uvicorn openai ag-ui-protocol
+dependencies = [
+    "agno",
+    "openai",
+    "ag-ui-protocol",
+    "fastapi",
+    "uvicorn",
+    "python-dotenv",  # ADDED: the Sub-agents file imports dotenv; no page installs it
+    "sqlalchemy[asyncio]",  # ADDED: SqliteDb on the agent (frontend tools need a db, FINDINGS.md)
+    "python-multipart",  # ADDED: AgentOS needs it at start; the install step never adds it
+]
+
+[tool.uv]
+package = false
