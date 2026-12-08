@@ -110,6 +110,22 @@ export const NAV: NavGroup[] = [
       { path: '/auth', hasDemo: true, title: 'Authentication', docPath: '/angular/agno/auth', summary: 'Authentication page, verbatim.', status: 'working' },
     ],
   },
+  // HARNESS: Declarative > Components and surfaces (Agno sidebar, Angular tab; the Angular sidebar lists only A2UI
+  // under Declarative). Code in frontend-genui/. Statuses: assignment.json.
+  {
+    title: 'Components and surfaces',
+    routes: [
+      { path: '/components', hasDemo: true, title: 'Components and surfaces', docPath: '/agno/generative-ui/components', summary: 'Components and surfaces page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-surfaces', hasDemo: true, title: 'Surfaces', docPath: '/agno/generative-ui/components/surfaces', summary: 'Surfaces page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-catalogs', hasDemo: true, title: 'Catalogs', docPath: '/agno/generative-ui/components/catalogs', summary: 'Catalogs page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-standard-catalog', hasDemo: true, title: 'Standard catalog', docPath: '/agno/generative-ui/components/standard-catalog', summary: 'Standard catalog page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-state-actions', hasDemo: true, title: 'State and actions', docPath: '/agno/generative-ui/components/state-and-actions', summary: 'State and actions page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-theming', hasDemo: true, title: 'Theming', docPath: '/agno/generative-ui/components/theming', summary: 'Theming page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-transports', hasDemo: true, title: 'Transports', docPath: '/agno/generative-ui/components/transports', summary: 'Transports page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-markdown-mode', hasDemo: true, title: 'Markdown mode', docPath: '/agno/generative-ui/components/markdown-mode', summary: 'Markdown mode page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-from-a2ui', hasDemo: true, title: 'Adopt from A2UI', docPath: '/agno/generative-ui/components/from-a2ui', summary: 'Adopt from A2UI page, Angular tab, verbatim.', status: 'working' },
+    ],
+  },
 ];
 
 export const ALL_ROUTES: RouteMeta[] = NAV.flatMap((g) => g.routes);

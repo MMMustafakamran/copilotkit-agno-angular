@@ -441,6 +441,148 @@
      "loom": null
     }
    ]
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: tested on the page's own path \"Already have CopilotKit running? Do step 3 only\" with the quickstart Agno agent (owner's instruction: Agno agent and runtime, not the Try it's built-in agent). The page names only the built-in agent and LangChain (CopilotKitMiddleware); the Agno agent needs no change (its AGUI interface forwards the run's tools and context).",
+    "In the Agno sidebar (Generative UI > Declarative > Components and surfaces) with an Angular tab; the Angular sidebar lists only A2UI under Declarative.",
+    "Probes 2026-12-08: render_ui rendered on every run; with the page's prompt the agent drew the table in 4 of 6 runs and in the other 2 rendered a card asking for the plan details (the Agno quickstart agent has no 'render it with generative UI' prompt like the Try it's)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: shopUI comes from the Catalogs page; ProductRow, Product and MyFallback are never defined (ADDED)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: runtimeUrl \"/api/copilotkit\" changed to the Agno runtime; providers shown as a fragment."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: provideCopilotKit is not imported in the snippet."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-state-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: works once the two shopUI blocks are merged; CartStore and the imports are not shown (ADDED)."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: \"Your agent must use the tools and the context entries of the run\" names only the built-in agent and LangChain; the Agno agent works unchanged."
+   ],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": true,
+   "links": []
+  },
+  {
+   "id": "components-from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/agno/generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: the Airport and Arrow renderers are not shown on the page (ADDED)."
+   ],
+   "probed": true,
+   "links": []
   }
  ]
 }

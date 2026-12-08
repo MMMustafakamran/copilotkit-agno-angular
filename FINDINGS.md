@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/agno (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Statuses are from reading today's pages; pages marked `"probed": false` in `assignment.json` still wait for their first probe run.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 (committed lockfile) · `agno` 3.2.0 (`AgentOS` + `AGUI` interface), `ag-ui-protocol` 1.0.0, FastAPI / uvicorn, model gpt-6-luna · Node 26.7.0, npm 11, Python 3.13 (uv) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 (committed lockfile) · `agno` 3.2.0 (`AgentOS` + `AGUI` interface), `ag-ui-protocol` 1.0.0, FastAPI / uvicorn, model gpt-6-luna · Node 26.7.0, npm 11, Python 3.13 (uv) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. Components and surfaces pages (`frontend-genui/`, Agno sidebar, Angular tab): `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/client` 1.0.5, `@angular/core` 22.3.2, Agno runtime `frontend-genui/agno-server.ts`, docs read and probed 2026-12-08. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -49,5 +49,10 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Authentication: `readSessionToken()` and `verifySession()` are never defined.
 - Sub-agents: links to `/angular/agno/shared-state/streaming`, which redirects to the Shared State page.
 - Quickstart "Next steps" links drop `/agno` (e.g. `/angular/prebuilt-components`).
+- Components and surfaces pages (Agno sidebar, Angular tab): "Your agent must pass the run's tools and context to its model" names only the built-in agent and LangChain (`CopilotKitMiddleware`); nothing is said for Agno. The quickstart Agno agent works unchanged (Agno's AGUI interface forwards the run's tools and context). Tested on the Components page's "Do step 3 only" path with the Agno agent, not the Try it's built-in agent (owner's instruction).
+- Components and surfaces pages: Catalogs, Standard catalog, Markdown mode and Adopt from A2UI use `runtimeUrl: "/api/copilotkit"`, which Angular does not serve (the Try it uses `http://localhost:8200/api/copilotkit`); their providers are `providers: [...]` fragments, and Standard catalog uses `provideCopilotKit` without importing it.
+- Surfaces: `shopUI` is imported from `./shop-ui` but shown only on the Catalogs page; `ProductRow`, `Product` and `MyFallback` are never defined; the `provideGenerativeUI({...});` snippet ends with `;`, which can't stand inside the providers array.
+- State and actions: `shopUI` is split over two `createGenerativeUI` blocks (state + bind, functions + events) that must be merged into one; `CartStore` and the `z` / `createGenerativeUI` imports are never shown; `CartState` and `CartActions` are `@Component({ /* ... */ })` with no template.
+- Adopt from A2UI: the `Airport` and `Arrow` renderers are never shown, and `z` is not imported.
 
 ## Build-only
