@@ -14,7 +14,7 @@ import { SourceCode } from '../components/ui';
     <h1 class="mb-3 text-2xl font-bold">{{ data['title'] }}</h1>
     <div class="mb-6 flex gap-3 text-sm">
       <a [routerLink]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
-      <a [href]="'https://docs.copilotkit.ai/angular/agno/' + data['docPath']" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
+      <a [href]="docHref" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
     </div>
     <div class="space-y-6">
       @for (src of data['sources']; track src) {
@@ -25,4 +25,6 @@ import { SourceCode } from '../components/ui';
 })
 export default class DocView {
   protected readonly data = inject(ActivatedRoute).snapshot.data;
+  // HARNESS: a docPath that is a full URL (Components and surfaces pages, /agno/...) is used as it is.
+  protected readonly docHref = /^https?:/.test(this.data['docPath']) ? this.data['docPath'] : 'https://docs.copilotkit.ai/angular/agno/' + this.data['docPath'];
 }
