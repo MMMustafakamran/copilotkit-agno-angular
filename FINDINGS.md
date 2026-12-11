@@ -46,6 +46,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - MCP Apps, Open Generative UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided; its links to "Pausing the Agent for Input" and "Headless Interrupts" open the generic Angular pages, which have no Agno version (`/angular/agno/human-in-the-loop/useInterrupt` redirects back to the overview).
 - WebMCP: `searchOrders` is never defined (TS2304).
+- WebMCP: "Expose every tool" (page rewritten 2026-12-11) shows the `webmcp: false` example as a React-style `useFrontendTool({...})` call on the Angular page; Angular has `registerFrontendTool`. `deleteOrder` is never defined.
 - Authentication: `readSessionToken()` and `verifySession()` are never defined.
 - Sub-agents: links to `/angular/agno/shared-state/streaming`, which redirects to the Shared State page.
 - Quickstart "Next steps" links drop `/agno` (e.g. `/angular/prebuilt-components`).

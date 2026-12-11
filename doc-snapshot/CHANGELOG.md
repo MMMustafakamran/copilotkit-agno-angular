@@ -2,6 +2,10 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+152 / -75)
+
 ## 2026-12-08
 - generative-ui/components (+ surfaces, catalogs, standard-catalog, state-and-actions, theming, transports, markdown-mode, from-a2ui): NEW, Agno sidebar (docs.copilotkit.ai/agno/...), Angular tab
 
